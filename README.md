@@ -57,8 +57,6 @@ The available MEL attributes determine which dimensions and transition impacts c
 5. Run the extraction entry point and inspect the generated model structure and dimension-specific transition information.
 6. If an MDPNML model is generated, use the compatible [MDPySPN](https://github.com/atikh/MDPySPN) implementation for simulation.
 
-> **Before publishing this README:** Add the exact Python version, dependency-installation command, extraction-script filename, and a tested execution command. These details must be checked against the actual repository files and are intentionally not guessed here.
-
 ## Expected Results
 
 Depending on the provided implementation, the workflow produces the extracted process structure and related features, including the following:
@@ -78,6 +76,16 @@ Users should review the extracted process flow and resource behavior before usin
 ## Citation
 
 If you use the automated CDT extraction methodology or the accompanying example MELs, please cite:
+```bibtex
+@article{X,
+  author  = {Khodadadi, Atieh, Mahmood, Meryem, and Lazarova-Molnar, Sanja},
+  title   = {Xs},
+  journal = {X},
+  volume  = {X},
+  pages   = {X},
+  year    = {202X},
+  doi     = {X}
+}
 
 ```bibtex
 @article{Khodadadi2026AutomatedCDT,
