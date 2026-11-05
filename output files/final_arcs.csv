@@ -1,0 +1,68 @@
+src_var,src_label,src_kind,dst_var,dst_label,dst_kind,arc_family,multiplicity,is_inhibitor
+pI1,Robot2_idle,P,t12,Robot2_ready,T,idle_ready,1,False
+pI2,MAG2_idle,P,t13,MAG2_ready,T,idle_ready,1,False
+pI3,Robot1_idle,P,t14,Robot1_ready,T,idle_ready,1,False
+pI4,MAG1_idle,P,t15,MAG1_ready,T,idle_ready,1,False
+t12,Robot2_ready,T,pA1,Robot2_Ready_Robot2,P,ready_buffer,1,False
+pA1,Robot2_Ready_Robot2,P,t11,Robot2,T,ready_buffer,1,False
+t13,MAG2_ready,T,pA2,MAG2_Ready_MAG2,P,ready_buffer,1,False
+pA2,MAG2_Ready_MAG2,P,t8,MAG2,T,ready_buffer,1,False
+t14,Robot1_ready,T,pA3,Robot1_Ready_Robot1,P,ready_buffer,1,False
+pA3,Robot1_Ready_Robot1,P,t3,Robot1,T,ready_buffer,1,False
+t15,MAG1_ready,T,pA4,MAG1_Ready_MAG1,P,ready_buffer,1,False
+pA4,MAG1_Ready_MAG1,P,t5,MAG1,T,ready_buffer,1,False
+t11,Robot2,T,pI1,Robot2_idle,P,active_idle,1,False
+t8,MAG2,T,pI2,MAG2_idle,P,active_idle,1,False
+t3,Robot1,T,pI3,Robot1_idle,P,active_idle,1,False
+t5,MAG1,T,pI4,MAG1_idle,P,active_idle,1,False
+t1,NewOrder,T,p13,NewOrder_XOR,P,between,1,False
+p13,NewOrder_XOR,P,t2,Select Robot1,T,between,1,False
+t2,Select Robot1,T,p2,Select Robot1_Robot1,P,between,1,False
+p2,Select Robot1_Robot1,P,t14,Robot1_ready,T,between,1,False
+t4,Select MAG1,T,p4,Select MAG1_MAG1,P,between,1,False
+p4,Select MAG1_MAG1,P,t15,MAG1_ready,T,between,1,False
+t5,MAG1,T,p5,MAG1_MAG1 Completed,P,between,1,False
+p5,MAG1_MAG1 Completed,P,t6,MAG1 Completed,T,between,1,False
+t7,Select MAG2,T,p7,Select MAG2_MAG2,P,between,1,False
+p7,Select MAG2_MAG2,P,t13,MAG2_ready,T,between,1,False
+t8,MAG2,T,p8,MAG2_MAG2 Completed,P,between,1,False
+p8,MAG2_MAG2 Completed,P,t9,MAG2 Completed,T,between,1,False
+p13,NewOrder_XOR,P,t10,Select Robot2,T,between,1,False
+t10,Select Robot2,T,p10,Select Robot2_Robot2,P,between,1,False
+p10,Select Robot2_Robot2,P,t12,Robot2_ready,T,between,1,False
+p16,"Robot1,Robot2-FALSE-AND-join",P,t4,Select MAG1,T,between,1,False
+t3,Robot1,T,p16,"Robot1,Robot2-FALSE-AND-join",P,between,1,False
+t11,Robot2,T,p16,"Robot1,Robot2-FALSE-AND-join",P,between,1,False
+p16,"Robot1,Robot2-FALSE-AND-join",P,t7,Select MAG2,T,between,1,False
+pI3,Robot1_idle,P,t16,Robot1_Idle_to_ShutDown,T,asset_behavior,1,False
+t16,Robot1_Idle_to_ShutDown,T,p17,Robot1_ShutDown,P,asset_behavior,1,False
+p17,Robot1_ShutDown,P,t17,Robot1_ShutDown_to_Restart,T,asset_behavior,1,False
+t17,Robot1_ShutDown_to_Restart,T,p18,Robot1_Restart,P,asset_behavior,1,False
+p18,Robot1_Restart,P,t18,Robot1_Restart_to_Idle,T,asset_behavior,1,False
+t18,Robot1_Restart_to_Idle,T,pI3,Robot1_idle,P,asset_behavior,1,False
+pI1,Robot2_idle,P,t19,Robot2_Idle_to_ShutDown,T,asset_behavior,1,False
+t19,Robot2_Idle_to_ShutDown,T,p19,Robot2_ShutDown,P,asset_behavior,1,False
+p19,Robot2_ShutDown,P,t20,Robot2_ShutDown_to_Restart,T,asset_behavior,1,False
+t20,Robot2_ShutDown_to_Restart,T,p20,Robot2_Restart,P,asset_behavior,1,False
+p20,Robot2_Restart,P,t21,Robot2_Restart_to_Idle,T,asset_behavior,1,False
+t21,Robot2_Restart_to_Idle,T,pI1,Robot2_idle,P,asset_behavior,1,False
+pI4,MAG1_idle,P,t22,MAG1_Idle_to_ShutDown,T,asset_behavior,1,False
+t22,MAG1_Idle_to_ShutDown,T,p21,MAG1_ShutDown,P,asset_behavior,1,False
+p21,MAG1_ShutDown,P,t23,MAG1_ShutDown_to_Restart,T,asset_behavior,1,False
+t23,MAG1_ShutDown_to_Restart,T,p22,MAG1_Restart,P,asset_behavior,1,False
+p22,MAG1_Restart,P,t24,MAG1_Restart_to_Idle,T,asset_behavior,1,False
+t24,MAG1_Restart_to_Idle,T,pI4,MAG1_idle,P,asset_behavior,1,False
+pI2,MAG2_idle,P,t25,MAG2_Idle_to_ShutDown,T,asset_behavior,1,False
+t25,MAG2_Idle_to_ShutDown,T,p23,MAG2_ShutDown,P,asset_behavior,1,False
+p23,MAG2_ShutDown,P,t26,MAG2_ShutDown_to_Restart,T,asset_behavior,1,False
+t26,MAG2_ShutDown_to_Restart,T,p24,MAG2_Restart,P,asset_behavior,1,False
+p24,MAG2_Restart,P,t27,MAG2_Restart_to_Idle,T,asset_behavior,1,False
+t27,MAG2_Restart_to_Idle,T,pI2,MAG2_idle,P,asset_behavior,1,False
+p2,Select Robot1_Robot1,P,t17,Robot1_ShutDown_to_Restart,T,asset_behavior,1,False
+t18,Robot1_Restart_to_Idle,T,p2,Select Robot1_Robot1,P,asset_behavior,1,False
+p10,Select Robot2_Robot2,P,t20,Robot2_ShutDown_to_Restart,T,asset_behavior,1,False
+t21,Robot2_Restart_to_Idle,T,p10,Select Robot2_Robot2,P,asset_behavior,1,False
+p4,Select MAG1_MAG1,P,t23,MAG1_ShutDown_to_Restart,T,asset_behavior,1,False
+t24,MAG1_Restart_to_Idle,T,p4,Select MAG1_MAG1,P,asset_behavior,1,False
+p7,Select MAG2_MAG2,P,t26,MAG2_ShutDown_to_Restart,T,asset_behavior,1,False
+t27,MAG2_Restart_to_Idle,T,p7,Select MAG2_MAG2,P,asset_behavior,1,False

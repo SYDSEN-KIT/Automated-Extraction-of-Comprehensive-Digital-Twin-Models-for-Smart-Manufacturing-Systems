@@ -1,0 +1,25 @@
+place_var,place_label,role,tokens
+pI1,Robot2_idle,idle,1
+pA1,Robot2_Ready_Robot2,ready_buffer,0
+pA2,MAG2_Ready_MAG2,ready_buffer,0
+pI2,MAG2_idle,idle,1
+p2,Select Robot1_Robot1,between_events,0
+pI3,Robot1_idle,idle,1
+pA3,Robot1_Ready_Robot1,ready_buffer,0
+p4,Select MAG1_MAG1,between_events,0
+pA4,MAG1_Ready_MAG1,ready_buffer,0
+pI4,MAG1_idle,idle,1
+p5,MAG1_MAG1 Completed,between_events,0
+p7,Select MAG2_MAG2,between_events,0
+p8,MAG2_MAG2 Completed,between_events,0
+p10,Select Robot2_Robot2,between_events,0
+p13,NewOrder_XOR,between_events,0
+p16,"Robot1,Robot2-FALSE-AND-join",between_events,0
+p17,Robot1_ShutDown,between_events,0
+p18,Robot1_Restart,between_events,0
+p19,Robot2_ShutDown,between_events,0
+p20,Robot2_Restart,between_events,0
+p21,MAG1_ShutDown,between_events,0
+p22,MAG1_Restart,between_events,0
+p23,MAG2_ShutDown,between_events,0
+p24,MAG2_Restart,between_events,0

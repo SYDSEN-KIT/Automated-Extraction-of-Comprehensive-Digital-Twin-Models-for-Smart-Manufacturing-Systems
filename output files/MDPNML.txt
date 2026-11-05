@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="heatSeal_multi" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <page id="page0">
+
+      <!-- Declared dimensions -->
+      <dimensions>
+        <dimension name="time" initialValue="0.0"/>
+        <dimension name="Emission" initialValue="0.0"/>
+        <dimension name="0.0" initialValue="0.0"/>
+        <dimension name="Grid" initialValue="0.0"/>
+      </dimensions>
+
+      <!-- Places -->
+      <place id="pI1" dimensionTracked="Grid" DoT="1">
+        <name><text>Robot2_idle</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+      <place id="pA1">
+        <name><text>Robot2_Ready_Robot2</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="pA2">
+        <name><text>MAG2_Ready_MAG2</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="pI2" dimensionTracked="Grid" DoT="1">
+        <name><text>MAG2_idle</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+      <place id="p2">
+        <name><text>Select Robot1_Robot1</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="pI3" dimensionTracked="Grid" DoT="1">
+        <name><text>Robot1_idle</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+      <place id="pA3">
+        <name><text>Robot1_Ready_Robot1</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p4">
+        <name><text>Select MAG1_MAG1</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="pA4">
+        <name><text>MAG1_Ready_MAG1</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="pI4" dimensionTracked="Grid" DoT="1">
+        <name><text>MAG1_idle</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+      <place id="p5">
+        <name><text>MAG1_MAG1 Completed</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p7">
+        <name><text>Select MAG2_MAG2</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p8">
+        <name><text>MAG2_MAG2 Completed</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p10">
+        <name><text>Select Robot2_Robot2</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p13">
+        <name><text>NewOrder_XOR</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p16">
+        <name><text>Robot1,Robot2-FALSE-AND-join</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p17">
+        <name><text>Robot1_ShutDown</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p18">
+        <name><text>Robot1_Restart</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p19">
+        <name><text>Robot2_ShutDown</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p20">
+        <name><text>Robot2_Restart</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p21">
+        <name><text>MAG1_ShutDown</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p22">
+        <name><text>MAG1_Restart</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p23">
+        <name><text>MAG2_ShutDown</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p24">
+        <name><text>MAG2_Restart</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+
+      <!-- Transitions -->
+      <transition id="t1" type="T" input_transition="True">
+        <name><text>NewOrder</text></name>
+        <distribution>
+          <type>expon</type>
+          <parameters>
+            <a>20.006</a>
+            <b>0.9580234741784</b>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t2" type="I">
+        <name><text>Select Robot1</text></name>
+        <weight>0.5229357798165137</weight>
+      </transition>
+      <transition id="t3" type="T">
+        <name><text>Robot1</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.484676228713979</a>
+            <b>9.058705660742774</b>
+            <c>0.90430290845176</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.29999999999999993</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t4" type="I">
+        <name><text>Select MAG1</text></name>
+        <weight>0.5192307692307693</weight>
+      </transition>
+      <transition id="t5" type="T">
+        <name><text>MAG1</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.50641965593238</a>
+            <b>9.038167929313333</b>
+            <c>0.957372612415893</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Emission" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>2.7000000000000006</impactValue>
+          </impactedDimension>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>4.000000000000001</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t6" type="I" output_transition="True">
+        <name><text>MAG1 Completed</text></name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t7" type="I">
+        <name><text>Select MAG2</text></name>
+        <weight>0.4807692307692308</weight>
+      </transition>
+      <transition id="t8" type="T">
+        <name><text>MAG2</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.521935208289671</a>
+            <b>7.079437061224641</b>
+            <c>0.891988136494767</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Emission" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>4.200000000000001</impactValue>
+          </impactedDimension>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>6.0</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t9" type="I" output_transition="True">
+        <name><text>MAG2 Completed</text></name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t10" type="I">
+        <name><text>Select Robot2</text></name>
+        <weight>0.47706422018348627</weight>
+      </transition>
+      <transition id="t11" type="T">
+        <name><text>Robot2</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.493493669370719</a>
+            <b>6.027993917879698</b>
+            <c>0.962534333386281</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.5</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t12" type="I" asset_level="True">
+        <name><text>Robot2_ready</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.12</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t13" type="I" asset_level="True">
+        <name><text>MAG2_ready</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.04</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t14" type="I" asset_level="True">
+        <name><text>Robot1_ready</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.1</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t15" type="I" asset_level="True">
+        <name><text>MAG1_ready</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.03</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t16" type="T" asset_level="True">
+        <name><text>Robot1_Idle_to_ShutDown</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>5.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.1</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t17" type="I" asset_level="True">
+        <name><text>Robot1_ShutDown_to_Restart</text></name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t18" type="T" asset_level="True">
+        <name><text>Robot1_Restart_to_Idle</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>1.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.6</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t19" type="T" asset_level="True">
+        <name><text>Robot2_Idle_to_ShutDown</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>5.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.12</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t20" type="I" asset_level="True">
+        <name><text>Robot2_ShutDown_to_Restart</text></name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t21" type="T" asset_level="True">
+        <name><text>Robot2_Restart_to_Idle</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>1.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>1.0</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t22" type="T" asset_level="True">
+        <name><text>MAG1_Idle_to_ShutDown</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>5.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.03</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t23" type="I" asset_level="True">
+        <name><text>MAG1_ShutDown_to_Restart</text></name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t24" type="T" asset_level="True">
+        <name><text>MAG1_Restart_to_Idle</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>1.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.1</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t25" type="T" asset_level="True">
+        <name><text>MAG2_Idle_to_ShutDown</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>5.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.04</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t26" type="I" asset_level="True">
+        <name><text>MAG2_ShutDown_to_Restart</text></name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t27" type="T" asset_level="True">
+        <name><text>MAG2_Restart_to_Idle</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>1.0</a>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Grid" direction="increase">
+            <impactType>rate</impactType>
+            <impactValue>0.12</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+
+      <!-- Arcs -->
+      <arc id="a1" source="pI1" target="t12" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="pI2" target="t13" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="pI3" target="t14" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="pI4" target="t15" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="t12" target="pA1" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="pA1" target="t11" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="t13" target="pA2" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a8" source="pA2" target="t8" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a9" source="t14" target="pA3" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a10" source="pA3" target="t3" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a11" source="t15" target="pA4" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a12" source="pA4" target="t5" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a13" source="t11" target="pI1" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a14" source="t8" target="pI2" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a15" source="t3" target="pI3" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a16" source="t5" target="pI4" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a17" source="t1" target="p13" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a18" source="p13" target="t2" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a19" source="t2" target="p2" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a20" source="p2" target="t14" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a21" source="t4" target="p4" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a22" source="p4" target="t15" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a23" source="t5" target="p5" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a24" source="p5" target="t6" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a25" source="t7" target="p7" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a26" source="p7" target="t13" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a27" source="t8" target="p8" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a28" source="p8" target="t9" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a29" source="p13" target="t10" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a30" source="t10" target="p10" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a31" source="p10" target="t12" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a32" source="p16" target="t4" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a33" source="t3" target="p16" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a34" source="t11" target="p16" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a35" source="p16" target="t7" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a36" source="pI3" target="t16" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a37" source="t16" target="p17" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a38" source="p17" target="t17" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a39" source="t17" target="p18" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a40" source="p18" target="t18" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a41" source="t18" target="pI3" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a42" source="pI1" target="t19" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a43" source="t19" target="p19" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a44" source="p19" target="t20" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a45" source="t20" target="p20" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a46" source="p20" target="t21" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a47" source="t21" target="pI1" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a48" source="pI4" target="t22" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a49" source="t22" target="p21" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a50" source="p21" target="t23" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a51" source="t23" target="p22" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a52" source="p22" target="t24" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a53" source="t24" target="pI4" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a54" source="pI2" target="t25" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a55" source="t25" target="p23" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a56" source="p23" target="t26" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a57" source="t26" target="p24" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a58" source="p24" target="t27" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a59" source="t27" target="pI2" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a60" source="p2" target="t17" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a61" source="t18" target="p2" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a62" source="p10" target="t20" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a63" source="t21" target="p10" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a64" source="p4" target="t23" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a65" source="t24" target="p4" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a66" source="p7" target="t26" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a67" source="t27" target="p7" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+
+    </page>
+  </net>
+</pnml>

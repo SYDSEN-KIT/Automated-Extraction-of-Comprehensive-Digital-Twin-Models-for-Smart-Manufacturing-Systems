@@ -1,0 +1,28 @@
+trans_var,trans_label,type,parallel_observed,max_parallel,execution_mode,batch_multiplicity,associated Asset,asset_behavior_condition,asset_behavior_dimension,asset_behavior_source,asset_behavior_impact_type,asset_behavior_impact_value,parallel_timing,asset_level
+t1,NewOrder,timed,False,0,immediate,1,0,-,-,-,-,-,False,False
+t2,Select Robot1,immediate,False,0,immediate,1,0,-,-,-,-,-,False,False
+t3,Robot1,timed,False,1,sequential,1,Robot1,-,-,-,-,-,False,False
+t4,Select MAG1,immediate,False,0,immediate,1,0,-,-,-,-,-,False,False
+t5,MAG1,timed,False,1,sequential,1,MAG1,-,-,-,-,-,False,False
+t6,MAG1 Completed,immediate,False,0,immediate,1,0,-,-,-,-,-,False,False
+t7,Select MAG2,immediate,False,0,immediate,1,0,-,-,-,-,-,False,False
+t8,MAG2,timed,False,1,sequential,1,MAG2,-,-,-,-,-,False,False
+t9,MAG2 Completed,immediate,False,0,immediate,1,0,-,-,-,-,-,False,False
+t10,Select Robot2,immediate,False,0,immediate,1,0,-,-,-,-,-,False,False
+t11,Robot2,timed,False,1,sequential,1,Robot2,-,-,-,-,-,False,False
+t12,Robot2_ready,immediate,False,0,sequential,1,Robot2,-,Grid,Grid,Rate,0.12,False,True
+t13,MAG2_ready,immediate,False,0,sequential,1,MAG2,-,Grid,Grid,Rate,0.04,False,True
+t14,Robot1_ready,immediate,False,0,sequential,1,Robot1,-,Grid,Grid,Rate,0.1,False,True
+t15,MAG1_ready,immediate,False,0,sequential,1,MAG1,-,Grid,Grid,Rate,0.03,False,True
+t16,Robot1_Idle_to_ShutDown,timed,False,0,sequential,1,Robot1,-,Grid,Grid,Rate,0.1,False,True
+t17,Robot1_ShutDown_to_Restart,immediate,False,0,sequential,1,Robot1,-,-,-,-,-,False,True
+t18,Robot1_Restart_to_Idle,timed,False,0,sequential,1,Robot1,-,Grid,Grid,rate,0.6,False,True
+t19,Robot2_Idle_to_ShutDown,timed,False,0,sequential,1,Robot2,-,Grid,Grid,Rate,0.12,False,True
+t20,Robot2_ShutDown_to_Restart,immediate,False,0,sequential,1,Robot2,-,-,-,-,-,False,True
+t21,Robot2_Restart_to_Idle,timed,False,0,sequential,1,Robot2,-,Grid,Grid,rate,1.0,False,True
+t22,MAG1_Idle_to_ShutDown,timed,False,0,sequential,1,MAG1,-,Grid,Grid,Rate,0.03,False,True
+t23,MAG1_ShutDown_to_Restart,immediate,False,0,sequential,1,MAG1,-,-,-,-,-,False,True
+t24,MAG1_Restart_to_Idle,timed,False,0,sequential,1,MAG1,-,Grid,Grid,rate,0.1,False,True
+t25,MAG2_Idle_to_ShutDown,timed,False,0,sequential,1,MAG2,-,Grid,Grid,Rate,0.04,False,True
+t26,MAG2_ShutDown_to_Restart,immediate,False,0,sequential,1,MAG2,-,-,-,-,-,False,True
+t27,MAG2_Restart_to_Idle,timed,False,0,sequential,1,MAG2,-,Grid,Grid,rate,0.12,False,True
