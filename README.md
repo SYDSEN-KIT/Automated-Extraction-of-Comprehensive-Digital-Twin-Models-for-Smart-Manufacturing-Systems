@@ -27,6 +27,8 @@ The example MELs allow interested users to explore the extraction workflow and g
 
 Khodadadi, A., & Lazarova-Molnar, S. (2026). *Automated extraction of comprehensive digital twin models for smart manufacturing systems*. **Journal of Manufacturing Systems, 85**, 287–306. https://doi.org/10.1016/j.jmsy.2026.01.012
 
+Khodadadi, A., Mahmood, M., & Lazarova-Molnar, S. (202X). *Automated Extraction of Human- and Energy-Aware Comprehensive Digital Twins: A Pharmaceutical Case*....
+
 **Data scope:** The example MELs are associated with the previous illustrative case study. They should not be confused with the pharmaceutical production data discussed in subsequent research.
 
 ## Input Data
